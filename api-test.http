@@ -1,0 +1,130 @@
+###############################################
+# TO-DO LIST API - TEST FILE
+# 
+# How to use:
+# 1. Install "REST Client" extension in VS Code
+# 2. Click "Send Request" above each test
+###############################################
+
+
+### ==========================================
+### HOME - Welcome Page
+### ==========================================
+GET http://localhost:3000/
+
+
+### ==========================================
+### 1. GET ALL TASKS
+### ==========================================
+GET http://localhost:3000/api/tasks
+
+
+### ==========================================
+### 2. CREATE NEW TASK
+### ==========================================
+POST http://localhost:3000/api/tasks
+Content-Type: application/json
+
+{
+    "title": "Complete Assignment 8",
+    "description": "Build To-Do API with MongoDB",
+    "status": "pending"
+}
+
+
+### ==========================================
+### 3. CREATE TASK - Only Title
+### ==========================================
+POST http://localhost:3000/api/tasks
+Content-Type: application/json
+
+{
+    "title": "Quick Task"
+}
+
+
+### ==========================================
+### 4. CREATE TASK - Error (No Title)
+### ==========================================
+POST http://localhost:3000/api/tasks
+Content-Type: application/json
+
+{
+    "description": "This will fail"
+}
+
+
+### ==========================================
+### 5. GET ALL TASKS (Check after adding)
+### ==========================================
+GET http://localhost:3000/api/tasks
+
+
+### ==========================================
+### 6. GET SINGLE TASK (Replace ID below)
+### Copy a real _id from GET ALL TASKS response
+### ==========================================
+GET http://localhost:3000/api/tasks/699a03190eef7850dd477a48
+
+
+### ==========================================
+### 7. GET TASK - Not Found
+### ==========================================
+GET http://localhost:3000/api/tasks/507f1f77bcf86cd799439011
+
+
+### ==========================================
+### 8. UPDATE TASK - Full Update (PUT)
+### Replace ID below with a real task _id
+### ==========================================
+PUT http://localhost:3000/api/tasks/PASTE_TASK_ID_HERE
+Content-Type: application/json
+
+{
+    "title": "Assignment 8 - UPDATED",
+    "description": "CRUD API with Express.js and MongoDB",
+    "status": "completed"
+}
+
+
+### ==========================================
+### 9. UPDATE STATUS (PATCH) - Mark Completed
+### Replace ID below with a real task _id
+### ==========================================
+PATCH http://localhost:3000/api/tasks/699a03190eef7850dd477a48
+Content-Type: application/json
+
+{
+    "status": "completed"
+}
+
+
+### ==========================================
+### 10. UPDATE STATUS - Error (Invalid Status)
+### Replace ID below with a real task _id
+### ==========================================
+PATCH http://localhost:3000/api/tasks/PASTE_TASK_ID_HERE
+Content-Type: application/json
+
+{
+    "status": "invalid"
+}
+
+
+### ==========================================
+### 11. DELETE TASK
+### Replace ID below with a real task _id
+### ==========================================
+DELETE http://localhost:3000/api/tasks/699a03190eef7850dd477a48
+
+
+### ==========================================
+### 12. DELETE TASK - Not Found
+### ==========================================
+DELETE http://localhost:3000/api/tasks/507f1f77bcf86cd799439011
+
+
+### ==========================================
+### FINAL - Check All Tasks
+### ==========================================
+GET http://localhost:3000/api/tasks
